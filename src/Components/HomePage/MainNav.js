@@ -26,22 +26,25 @@ function MainNav() {
       {/* Navbar section */}
       <div className="flex">
         <img src={Logo} alt="Logo" className='h-[50px] w-[190px] px-5 pt-[10px] ml-[10px]'/>
-        <Link to="/" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-5 text-sm'>Home</Link>
+        <Link to="/RegisterIndex" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-5 text-sm'>Registration</Link>
         <Link to="/EventsIndex" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-10 text-sm'>Events</Link>
-        <Link to="/" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-10 text-sm'>Birthdays</Link>
+        <a href="https://hanishss0310.github.io/aichatbot/" className="text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-10 text-sm">
+  Ask AI
+</a>
+
         <Link to="BlogsIndex" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-10 text-sm'>Blogs</Link>
-        <Link to="/" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-10 text-sm'>About Us</Link>
+        <Link to="/AboutUsIndex" className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-10 text-sm'>About Us</Link>
 
 
         <p className='text-[#ffffff] font-serif hover:text-slate-300 pt-[13px] ml-[29rem] text-sm'>+91 9449201025</p>
 
-            <Link to="/donate">
+            <Link to="/TrusteeLogin">
             <p className="font-serif bg-amber-200 pt-[1px] px-3 mt-[13px] ml-10 rounded-md h-7 w-auto hover:bg-orange-500 cursor-pointer flex items-center gap-1">
-              ❤️ <span>Donate</span>
+              ❤️ <span>Trustees</span>
             </p>
           </Link>
 
-          <Link to="/profile">
+          <Link to="/DashboardIndex">
           <IoPersonOutline className="bg-amber-200 rounded-full mt-[13px] h-7 w-7 pt-[0px] px-1 ml-10 cursor-pointer " />
           </Link>
       </div>

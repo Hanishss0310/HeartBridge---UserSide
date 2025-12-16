@@ -56,7 +56,7 @@ function MainContent() {
             <div className="flex items-center justify-start">
               <div className="flex items-center justify-start">
                 <Link
-                  to="PaymentIndex"
+                  to="/PaymentIndex"
                   className="ml-10 mt-2 bg-black px-4 py-1.5 rounded-full text-white border border-transparent transition-all duration-300 ease-in-out hover:bg-white hover:text-black hover:border-black shadow-sm text-sm"
                 >
                   Join Now

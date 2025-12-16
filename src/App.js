@@ -8,7 +8,10 @@ import EventsIndex from './Components/EventsPage/EventsIndex';
 import JoinmemberIndex from './Components/JoinMember/JoinmemberIndex';
 import BlogsIndex from './Components/Blogs/BlogsIndex';
 import PaymentIndex from './Components/PaymentCheckout/PaymentIndex';
-
+import RegisterIndex from './Components/RegisterTrust/RegisterIndex';
+import AboutUsIndex from './Components/AboutUs/AboutUsIndex'; 
+import TrusteeLogin from './Components/TrusteesLogin/TrusteeLogin';
+// import ChatBotButton from './Components/AI/chatBotButton';
 
 
 
@@ -18,13 +21,19 @@ function App() {
     <Routes>
       <Route path="/" element={<HomeIndex />} />
       <Route path="/homeindex" element={<HomeIndex />} />
-      <Route path="/Signup" element={<Signup />} />
-      <Route path='/Login' element={<Login/>}/>
-      <Route path='/IndexCategory' element={<IndexCategory/>}/>
-      <Route path='/EventsIndex' element={<EventsIndex/>}/>
-      <Route path='/JoinmemberIndex' element={<JoinmemberIndex/>}/>
-      <Route path='/BlogsIndex' element={<BlogsIndex/>}/>
-      <Route path='/PaymentIndex' element={<PaymentIndex/>}/>
+      <Route path="/signup" element={<Signup />} />
+      <Route path='/login' element={<Login/>}/>
+      <Route path='/indexcategory' element={<IndexCategory/>}/>
+      <Route path='/eventsindex' element={<EventsIndex/>}/>
+      <Route path='/joinmemberindex' element={<JoinmemberIndex/>}/>
+      <Route path='/Blogsindex' element={<BlogsIndex/>}/>
+      <Route path='/paymentindex' element={<PaymentIndex/>}/>
+      <Route path='/Registerindex' element={<RegisterIndex/>}/>
+      <Route path='/AboutUsIndex' element={<AboutUsIndex/>}/>
+      <Route path='/TrusteeLogin' element={<TrusteeLogin/>}/>
+      {/* <Route path='/chatBotButton' element={<ChatBotButton/>}/> */}
+      {/* Add more routes as needed */}
+
     </Routes>
   );
 }

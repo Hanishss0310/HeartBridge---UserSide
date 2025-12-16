@@ -20,6 +20,59 @@ import { Navigation } from 'swiper/modules';
 
 
 function TrustDonation() {
+
+
+
+  const handlePayment = async () => {
+    try {
+      // Create an order on the backend
+      const response = await fetch("http://localhost:3001/create-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ amount: 500 }), // Change amount as needed
+      });
+
+      const order = await response.json();
+      if (!order || !order.id) {
+        throw new Error("Failed to create Razorpay order");
+      }
+
+      // Open Razorpay Checkout
+      const options = {
+        key: "rzp_test_nggCTwF4O0psf1", // Razorpay Key from .env (use process.env.REACT_APP_RAZORPAY_KEY_ID in production)
+        amount: order.amount,
+        currency: "INR",
+        name: "HeartBridge",
+        description: "Donation Payment",
+        order_id: order.id,
+        handler: function (response) {
+          alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+          console.log("Payment Response:", response);
+        },
+        prefill: {
+          name: "John Doe",
+          email: "johndoe@example.com",
+          contact: "9999999999",
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const razorpay = new window.Razorpay(options);
+      razorpay.open();
+    } catch (error) {
+      console.error("Payment Error:", error);
+      alert("Payment failed. Please try again.");
+    }
+  };
+
+
+
+
+
   const organizationRef = useRef(null);
 
   const handleScrollRight = () => {
@@ -116,7 +169,9 @@ function TrustDonation() {
     <div className="flex justify-between p-2">
       <button
         className="flex items-center bg-black text-white text-sm font-medium px-4 py-2 rounded-lg shadow hover:bg-gray-800"
+        onClick={handlePayment}
       >
+        
         Donate now
         <svg
           xmlns="http://www.w3.org/2000/svg"

@@ -1,102 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import event1 from "./Images/event1.png";
-import event2 from "./Images/events2.png";
-import event3 from "./Images/events3.png";
-import event4 from "./Images/events4.png";
-import event5 from "./Images/events5.png";
-import event6 from "./Images/events6.png";
+import axios from "axios";
 import { FaPlus } from "react-icons/fa6";
 
 function EventsCards() {
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:3001/events") // Adjust if your backend is hosted elsewhere
+      .then((response) => {
+        setEvents(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching events:", error);
+      });
+  }, []);
+
   return (
-    <div className="mt-16 pl-28 font-serif flex gap-24">
-      {/* Card section */}
+    <div className="mt-16 pl-28 font-serif flex gap-24 flex-wrap">
+      {events.length > 0 ? (
+        events.map((event) => (
+          <div key={event._id} className="w-[350px]">
+            <img src={`http://localhost:3001${event.imageUrl}`} alt="event" className="h-[250px] w-[350px]" />
+            <p className="text-[30px] font-light pt-3">{event.title}</p>
+            <p className="text-gray-500 opacity-75 pt-5">{event.description}</p>
+            <hr className="opacity-30 border-black mt-5" />
+            <p className="text-[18px] pt-5">Date, Time and Location</p>
+            <p className="text-gray-500 opacity-75 pt-5">{event.dateTime}</p>
+            <p className="text-gray-500 opacity-75 pt-5">{event.address}</p>
 
-      <div className="w-[350px]">
-        <img src={event1} alt="event banners" className="h-[250px] w-[350px]" />
-        <p className="text-[30px] font-light pt-3">
-          Summer villa camp -<br /> Banglore
-        </p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          Join the summer villa champ in mandavi to rise awareness about wastage
-          of food
-        </p>
-        <hr className="opacity-30 border-black mt-5" />
-        <p className="text-[18px] pt-5">Date, Time and Location</p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          {" "}
-          Nov 2024, 12th, 10:00 AM - 4:00 PM
-        </p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          Mahathma Gadhi Road banglore opposite to garuda squares
-        </p>
-
-        <div className="flex items-center pt-5">
-          <p className="text-gray-500 opacity-75">View Location</p>
-          <Link to="/" className="ml-6">
-            <FaPlus />
-          </Link>
-        </div>
-      </div>
-
-      {/* card 2 */}
-
-      <div className="w-[350px]">
-        <img src={event2} alt="event banners" className="h-[250px] w-[350px]" />
-        <p className="text-[30px] font-light pt-3">
-          Summer villa camp -<br /> Banglore
-        </p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          Join the summer villa champ in mandavi to rise awareness about wastage
-          of food
-        </p>
-        <hr className="opacity-30 border-black mt-5" />
-        <p className="text-[18px] pt-5">Date, Time and Location</p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          {" "}
-          Nov 2024, 12th, 10:00 AM - 4:00 PM
-        </p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          Mahathma Gadhi Road banglore opposite to garuda squares
-        </p>
-
-        <div className="flex items-center pt-5">
-          <p className="text-gray-500 opacity-75">View Location</p>
-          <Link to="/" className="ml-6">
-            <FaPlus />
-          </Link>
-        </div>
-      </div>
-
-      {/* Card 3 */}
-
-      <div className="w-[350px]">
-        <img src={event3} alt="event banners" className="h-[250px] w-[350px]" />
-        <p className="text-[30px] font-light pt-3">
-          Summer villa camp -<br /> Banglore
-        </p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          Join the summer villa champ in mandavi to rise awareness about wastage
-          of food
-        </p>
-        <hr className="opacity-30 border-black mt-5" />
-        <p className="text-[18px] pt-5">Date, Time and Location</p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          {" "}
-          Nov 2024, 12th, 10:00 AM - 4:00 PM
-        </p>
-        <p className="text-gray-500 opacity-75 pt-5">
-          Mahathma Gadhi Road banglore opposite to garuda squares
-        </p>
-
-        <div className="flex items-center pt-5">
-          <p className="text-gray-500 opacity-75">View Location</p>
-          <Link to="/" className="ml-6">
-            <FaPlus />
-          </Link>
-        </div>
-      </div>
+            <div className="flex items-center pt-5">
+              <p className="text-gray-500 opacity-75">View Location</p>
+              <Link to={event.locationUrl} className="ml-6">
+                <FaPlus />
+              </Link>
+            </div>
+          </div>
+        ))
+      ) : (
+        <p className="text-gray-500">No events available</p>
+      )}
     </div>
   );
 }

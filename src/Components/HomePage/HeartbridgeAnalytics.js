@@ -1,9 +1,31 @@
 import React from 'react'
 import BG from './Images/Homepageanalyticsbg.png'
 import { Link } from 'react-router-dom'
-
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 
 function HeartbridgeAnalytics() {
+
+  const [userCount, setUserCount] = useState(0);
+
+  // Function to fetch user count from the backend
+  const fetchUserCount = () => {
+      axios.get("http://localhost:3001/total-users")
+          .then(response => setUserCount(response.data.totalUsers))
+          .catch(error => console.error("Error fetching user count:", error));
+  };
+
+  useEffect(() => {
+      fetchUserCount(); // Fetch initially
+      
+      // Poll every 10 seconds to update the count automatically
+      const interval = setInterval(fetchUserCount, 10000);
+
+      return () => clearInterval(interval); // Cleanup
+  }, []);
+
+
+
   return (
 
 
@@ -36,7 +58,7 @@ function HeartbridgeAnalytics() {
 
 
             <div className='bg-pink-200 mt-5 h-40 w-[250px] rounded-3xl'>
-                <p className='font-bold text-[20px] ml-4 pt-1 overflow-ellipsis overflow-'>345<span>+</span></p>
+                <p className='font-bold text-[20px] ml-4 pt-1 overflow-ellipsis overflow-'>{userCount}<span>+</span></p>
                 <p className='text-gray-600 opacity-70 font-light ml-4 mr-4 pt-3'>Many from the charity community in India have collaborated and helped us to grow.</p>
             </div>
 
@@ -59,7 +81,7 @@ function HeartbridgeAnalytics() {
         <p className='mt-14 text-2xl text-center mb-20'>Are you looking to register a trust on your HeartBridge platform, or do you <br/> need guidance on legally registering a trust in India? Let me know how I can<br/> assist you! 😊</p>
 
         <Link
-      to="/register"
+      to="/RegisterIndex"
       className="bg-yellow-300 text-black font-bold py-2 px-4 rounded-xl shadow-md hover:bg-yellow-400 transition ml-[632px]"
     >
       Register Now

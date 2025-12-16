@@ -1,17 +1,64 @@
-import React from 'react';
+// Frontend (React Payment Component - assuming this is where your form is)
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 function Payment() {
+  const [formData, setFormData] = useState({
+    floating_email: '',
+    floating_name: '',
+    floating_mobile: '',
+    floating_location: '',
+    floating_pincode: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch('http://localhost:3001/api/volunteer/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        console.log('Volunteer information submitted successfully!');
+        // Optionally, redirect the user or show a success message
+        setFormData({
+          floating_email: '',
+          floating_name: '',
+          floating_mobile: '',
+          floating_location: '',
+          floating_pincode: '',
+        }); // Clear the form
+      } else {
+        console.error('Failed to submit volunteer information.');
+        const errorData = await response.json();
+        console.error(errorData);
+        // Optionally, show an error message to the user
+      }
+    } catch (error) {
+      console.error('There was an error submitting the form:', error);
+      // Optionally, show an error message to the user
+    }
+  };
+
   return (
     <div className="bg-gray-100 h-screen p-[100px]" style={{ fontFamily: 'Poppins' }}>
       <div className="flex gap-40 items-center justify-center bg-white shadow-xl rounded-lg p-8">
         <div>
           <h1 className="text-black font-semibold text-2xl">HeartBridge</h1>
-          <p className="text-gray-500 opacity-70 text-[12px] pt-5">Customer Information</p>
+          <p className="text-gray-500 opacity-70 text-[12px] pt-5">Volunteer Information</p>
 
           {/* Form Section */}
           <div className="mt-7">
-            <form className="max-w-md mx-auto">
+            <form className="max-w-md mx-auto" onSubmit={handleSubmit}>
               <div className="relative z-0 w-full mb-5 group">
                 <input
                   type="email"
@@ -20,6 +67,8 @@ function Payment() {
                   className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                   placeholder=" "
                   required
+                  value={formData.floating_email}
+                  onChange={handleChange}
                 />
                 <label
                   htmlFor="floating_email"
@@ -37,6 +86,8 @@ function Payment() {
                   className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                   placeholder=" "
                   required
+                  value={formData.floating_name}
+                  onChange={handleChange}
                 />
                 <label
                   htmlFor="floating_name"
@@ -54,6 +105,8 @@ function Payment() {
                   className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                   placeholder=" "
                   required
+                  value={formData.floating_mobile}
+                  onChange={handleChange}
                 />
                 <label
                   htmlFor="floating_mobile"
@@ -72,6 +125,8 @@ function Payment() {
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
+                    value={formData.floating_location}
+                    onChange={handleChange}
                   />
                   <label
                     htmlFor="floating_location"
@@ -89,6 +144,8 @@ function Payment() {
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
+                    value={formData.floating_pincode}
+                    onChange={handleChange}
                   />
                   <label
                     htmlFor="floating_pincode"
@@ -108,71 +165,66 @@ function Payment() {
             </form>
           </div>
 
-          {/* Payment Button */}
-          <hr className="w-48 h-1 mx-auto my-4 bg-gray-100 border-0 rounded-sm dark:bg-gray-700" />
-          <Link
-            to="/payment"
-            className="inline-block text-center mt-1 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-6 py-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800 w-full"
-          >
-            Make Payment
-          </Link>
+          {/* Payment Button (You might want to rename this or adjust the link) */}
         </div>
 
-        {/* Second Category */}
+
+
+
+        {/* Second Category (You might want to remove this or adjust it) */}
         <div className="w-[500px] ml-10 bg-white shadow-lg rounded-2xl p-6">
-          {/* Total Amount Section */}
-          <div className="text-center mb-6">
-            <h3 className="text-gray-600 text-lg font-medium">Total amount</h3>
-            <p className="text-4xl font-bold text-blue-600">160.00</p>
-            <div className="flex items-center justify-center mt-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="green"
-                className="w-5 h-5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M9 12l2 2 4-4M20 12a8 8 0 11-16 0 8 8 0 0116 0z"
-                />
-              </svg>
-              <span className="ml-2 text-gray-500">Secure Payment</span>
-            </div>
-          </div>
+        
 
-          <hr className="my-4" />
+    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-2xl shadow-lg">
+      {/* Title */}
+      <div className="text-center">
+        <h2 className="text-xl font-bold text-gray-800">Donation Summary</h2>
+        <p className="text-md text-gray-600 mt-1">Thank you for supporting our cause!</p>
+      </div>
 
-          {/* Order Summary Section */}
-          <div>
-            <h4 className="text-gray-500 font-medium mb-4">Order Summary</h4>
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="font-semibold">Nike Dunk High Retro</p>
-                <p className="text-gray-500 text-sm">Size US 7</p>
-              </div>
-              <p className="font-medium">140.00</p>
+      {/* Trust and Purpose */}
+      <div className="mt-6 space-y-2 text-sm text-gray-700">
+        <div className="flex justify-between">
+          <span className="font-semibold">Trust:</span>
+          <span>Helping Hands Trust</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-semibold">Purpose:</span>
+          <span>Support for Education</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-semibold">Donor:</span>
+          <span>{formData.floating_name || 'John Doe'}</span>
+        </div>
             </div>
 
-            <div className="flex justify-between items-center mt-4">
-              <p className="text-gray-500">Subtotal</p>
-              <p className="font-medium">140.00</p>
-            </div>
+            {/* Divider */}
+      <hr className="my-6" />
 
-            <div className="flex justify-between items-center mt-2">
-              <p className="text-gray-500">Shipping</p>
-              <p className="font-medium">20.00</p>
-            </div>
+      {/* Donation Breakdown */}
+      <div className="space-y-4 text-sm">
+        <div className="flex justify-between">
+          <span className="text-gray-700">Subtotal</span>
+          <span className="text-gray-900">$125.00</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-gray-700">Taxes</span>
+          <span className="text-gray-900">$0.00</span>
+        </div>
+        <div className="flex justify-between font-bold text-base">
+          <span>Order Total</span>
+          <span>$125.00</span>
+        </div>
+      </div>
 
-            <hr className="my-4" />
+      {/* Button */}
+      <button
+        className="w-full mt-6 bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2 rounded-lg transition"
+      >
+        Proceed to Pay
+      </button>
+    </div>
 
-            <div className="flex justify-between items-center font-semibold">
-              <p>Total</p>
-              <p className="text-blue-600">160.00</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
